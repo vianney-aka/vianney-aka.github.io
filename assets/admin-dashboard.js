@@ -888,13 +888,13 @@ const AdminDashboard = (function () {
     barW = Math.min(barW, chartW / values.length - 2);
 
     // Grid lines
-    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.strokeStyle = 'rgba(17,18,22,0.08)';
     ctx.lineWidth = 1;
     for (var g = 0; g <= 4; g++) {
       var gy = padding.top + (chartH / 4) * g;
       ctx.beginPath(); ctx.moveTo(padding.left, gy); ctx.lineTo(W - padding.right, gy); ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,0.3)';
-      ctx.font = '10px Inter, sans-serif';
+      ctx.fillStyle = 'rgba(17,18,22,0.45)';
+      ctx.font = '10px Onest, sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText(Math.round(max - (max / 4) * g), padding.left - 6, gy + 4);
     }
@@ -906,7 +906,7 @@ const AdminDashboard = (function () {
       var y = padding.top + chartH - barH;
 
       var grad = ctx.createLinearGradient(x, y, x, y + barH);
-      grad.addColorStop(0, color || '#2d7bff');
+      grad.addColorStop(0, color || '#3346ff');
       grad.addColorStop(1, color ? color + '80' : '#2d7bff60');
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -916,8 +916,8 @@ const AdminDashboard = (function () {
 
     // X labels (show every Nth)
     var step = Math.ceil(labels.length / 8);
-    ctx.fillStyle = 'rgba(255,255,255,0.4)';
-    ctx.font = '9px Inter, sans-serif';
+    ctx.fillStyle = 'rgba(17,18,22,0.5)';
+    ctx.font = '9px Onest, sans-serif';
     ctx.textAlign = 'center';
     labels.forEach(function (l, i) {
       if (i % step === 0 || i === labels.length - 1) {
@@ -961,23 +961,23 @@ const AdminDashboard = (function () {
     // Inner circle for donut
     ctx.beginPath();
     ctx.arc(cx, cy, r * 0.55, 0, Math.PI * 2);
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--admin-surface2').trim() || '#1a2332';
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--admin-surface2').trim() || '#f6f7f9';
     ctx.fill();
 
     // Center text
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 18px Inter, sans-serif';
+    ctx.fillStyle = '#111216';
+    ctx.font = 'bold 18px Onest, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(total, cx, cy + 6);
 
     // Legend
     ctx.textAlign = 'left';
-    ctx.font = '11px Inter, sans-serif';
+    ctx.font = '11px Onest, sans-serif';
     var legendX = W * 0.62, legendY = 20;
     labelsArr.forEach(function (l, i) {
       ctx.fillStyle = colorsArr[i % colorsArr.length];
       ctx.fillRect(legendX, legendY + i * 22, 12, 12);
-      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.fillStyle = 'rgba(17,18,22,0.7)';
       ctx.fillText(l + ' (' + valuesArr[i] + ')', legendX + 18, legendY + i * 22 + 10);
     });
   }
@@ -988,7 +988,7 @@ const AdminDashboard = (function () {
     var values = last30.map(function (d) {
       return data.days[d] ? (data.days[d].views || 0) : 0;
     });
-    drawBarChart('chartViews', labels, values, '#2d7bff');
+    drawBarChart('chartViews', labels, values, '#3346ff');
   }
 
   function renderDevicesChart(data) {
@@ -996,14 +996,14 @@ const AdminDashboard = (function () {
     drawDonutChart('chartDevices',
       ['Desktop', 'Mobile', 'Tablet'],
       [d.desktop || 0, d.mobile || 0, d.tablet || 0],
-      ['#2d7bff', '#00c853', '#ff6b35']
+      ['#3346ff', '#00b88a', '#ff5a36']
     );
   }
 
   function renderBrowsersChart(data) {
     var b = data.browsers || {};
     var sorted = Object.keys(b).sort(function (a, c) { return b[c] - b[a]; }).slice(0, 5);
-    var colors = ['#2d7bff', '#00c853', '#ff6b35', '#a855f7', '#fbbf24'];
+    var colors = ['#3346ff', '#00b88a', '#ff5a36', '#ff7ccf', '#ffcf3d'];
     drawDonutChart('chartBrowsers',
       sorted,
       sorted.map(function (k) { return b[k]; }),
@@ -1043,7 +1043,7 @@ const AdminDashboard = (function () {
       labels.push(h + 'h');
       values.push(hours[String(h)] || 0);
     }
-    drawBarChart('chartHours', labels, values, '#00c853');
+    drawBarChart('chartHours', labels, values, '#00b88a');
   }
 
   function renderEngagement(data) {
