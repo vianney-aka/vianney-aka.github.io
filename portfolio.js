@@ -19,10 +19,10 @@
   const T = {
     fr: { joining: 'Tout le monde arrive…', people: 'personnes', layers: 'calques', building: 'Construction', built: 'Construit',
           together: 'Construit ensemble en', all: 'Tous', view: 'Voir le projet ↗', of: 'sur', copied: 'Copié ✓', copy: "Copier l'e-mail",
-          sent: 'Message enregistré ✓', send: 'Envoyer le message', service: 'Service' },
+          sent: 'Message envoyé ✓', sending: 'Envoi…', failed: 'Échec, réessayez', send: 'Envoyer le message', service: 'Service', visits: 'visites du site' },
     en: { joining: "Everyone's joining…", people: 'people', layers: 'layers', building: 'Building', built: 'Built',
           together: 'Built together in', all: 'All', view: 'View project ↗', of: 'of', copied: 'Copied ✓', copy: 'Copy email',
-          sent: 'Message saved ✓', send: 'Send message', service: 'Service' }
+          sent: 'Message sent ✓', sending: 'Sending…', failed: 'Failed, try again', send: 'Send message', service: 'Service', visits: 'site visits' }
   };
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
   const t = (k) => T[lang()][k];
@@ -105,11 +105,19 @@
     $('#heroStats').replaceChildren(...C.about.stats.slice(0, 3).map((s, i) => el('li', { 'data-o': 23 + i, 'data-b': 'count', 'data-label': 'Nombre' }, [
       el('b', { 'data-n': s.num, 'data-suffix': s.suf || '', text: s.num + (s.suf || '') }),
       bi('span', null, s.lblFr, s.lblEn)
+    ])).concat(el('li', { id: 'statVisits', 'data-o': 26, 'data-b': 'count', 'data-label': 'Visites' }, [
+      el('b', { 'data-n': 0, text: '0' }), bi('span', null, T.fr.visits, T.en.visits)
     ])));
 
     // clients (marquee) — organisations du parcours et des projets
     const orgs = ['UNESCO', "Impact'Lab", 'TotalEnergies Fondation', 'Prosper Cashew', 'TechnoServe', 'Orange Digital Center', 'GGGI', 'KOICA', 'Villa HOH', 'Nounou Minute'];
-    $('#mqTrack').replaceChildren(...orgs.concat(orgs).map((o, i) => el('span', null, [el('i', { style: 'background:var(--c' + (i % 6 + 1) + ')' }), o])));
+    const logos = { UNESCO: 'unesco.svg', "Impact'Lab": 'impactlab.webp', 'TotalEnergies Fondation': 'totalenergies.svg', TechnoServe: 'technoserve.webp',
+      'Orange Digital Center': 'orange.svg', GGGI: 'gggi.webp', KOICA: 'koica.webp', 'Villa HOH': 'villahoh.svg', 'Nounou Minute': 'nounouminute.webp' };
+    const named = ['Villa HOH', 'Orange Digital Center', 'Nounou Minute'];
+    $('#mqTrack').replaceChildren(...orgs.concat(orgs).map((o, i) => el('span', { class: 'logo', title: o, 'aria-hidden': i >= orgs.length ? 'true' : null }, [
+      logos[o] && el('img', { src: 'assets/images/clients/' + logos[o], alt: named.includes(o) ? '' : o, height: 48, decoding: 'async' }),
+      (!logos[o] || named.includes(o)) && el('b', { text: o })
+    ])));
 
     // work
     const cat = (p) => String(p.tagFr || p.tag || '').split(/[\s·]+/)[0] || 'Autre';
@@ -334,10 +342,10 @@
         tl.fromTo(e, { scale: 0, opacity: 1, rotate: -40 }, { scale: 1, rotate: 0, duration: 0.7, ease: 'back.out(2.4)', clearProps: 'transform' }, at);
         tl.to(sk[idx], { opacity: 0, duration: 0.3 }, at + 0.15);
       } else if (b === 'count') {
-        const num = e.matches('[data-n]') ? e : $('[data-n]', e), target = +(num.dataset.n || 0), cnt = { v: 0 };
+        const num = e.matches('[data-n]') ? e : $('[data-n]', e), cnt = { v: 0 };
         go(k, { x: r.x + 0.8 * r.w, y: r.y + 0.4 * r.h }, pre, 0.4); ripple(k, at);
         tl.to(e, { opacity: 1, duration: 0.3 }, at);
-        tl.to(cnt, { v: target, duration: 0.9, ease: 'power2.out', onUpdate: () => { num.textContent = Math.round(cnt.v) + (num.dataset.suffix || ''); } }, at);
+        tl.to(cnt, { v: () => +(num.dataset.n || 0), duration: 0.9, ease: 'power2.out', onUpdate: () => { num.textContent = Math.round(cnt.v) + (num.dataset.suffix || ''); } }, at);
         tl.to(sk[idx], { opacity: 0, duration: 0.3 }, at + 0.3);
       } else if (b === 'line') {
         go(k, { x: r.x, y: r.y + r.h / 2 }, pre, 0.4);
@@ -501,14 +509,42 @@
   const clock = () => { $('#ctClock').textContent = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Africa/Abidjan', hour: '2-digit', minute: '2-digit' }).format(new Date()); };
   clock(); setInterval(clock, 10000);
 
+  // Clé publique Web3Forms (gratuite, liée à aka.vianney@ik.me) : les messages arrivent directement dans la boîte mail.
+  const W3F_KEY = '';
   const form = $('#contactForm');
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = { name: form.name.value, email: form.email.value, message: form.message.value, lang: lang() };
     try { if (window.VAContent) window.VAContent.addMessage(data); } catch (err) {}
-    const btn = $('button', form); btn.textContent = t('sent'); btn.classList.add('ok');
-    setTimeout(() => { form.reset(); btn.textContent = t('send'); btn.classList.remove('ok'); }, 2600);
+    const btn = $('button', form);
+    if (!W3F_KEY) { // pas encore de clé : on ouvre la messagerie du visiteur, message pré-rempli
+      location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Portfolio — ' + data.name) + '&body=' + encodeURIComponent(data.message + '\n\n' + data.name + ' <' + data.email + '>');
+      return;
+    }
+    btn.disabled = true; btn.textContent = t('sending');
+    let ok = false;
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ access_key: W3F_KEY, subject: 'Nouveau message du portfolio — ' + data.name, from_name: 'Portfolio Vianney Aka', replyto: data.email, ...data }) });
+      ok = (await r.json()).success === true;
+    } catch (err) {}
+    btn.disabled = false; btn.textContent = t(ok ? 'sent' : 'failed'); btn.classList.toggle('ok', ok);
+    setTimeout(() => { if (ok) form.reset(); btn.textContent = t('send'); btn.classList.remove('ok'); }, 2600);
   });
+
+  /* ---------- Compteur de visites (abacus) : +1 par session, seulement sur le site en ligne ---------- */
+  (async () => {
+    const sv = $('#statVisits'); if (!sv) return;
+    let mode = 'get';
+    try { if (location.hostname === 'vianney-aka.github.io' && !sessionStorage.getItem('va_visit')) { mode = 'hit'; sessionStorage.setItem('va_visit', '1'); } } catch (err) {}
+    try {
+      const r = await fetch('https://abacus.jasoncameron.dev/' + mode + '/vianney-aka-github-io/visits');
+      const n = r.ok ? (await r.json()).value : 0;
+      if (!n) throw 0;
+      const b = $('b', sv); b.dataset.n = n;
+      if ($('#hero').classList.contains('is-done') || getComputedStyle(sv).visibility === 'visible') b.textContent = n;
+    } catch (err) { sv.remove(); }
+  })();
 
   /* ---------- Popup brief projet ---------- */
   const pop = $('#briefPopup');
