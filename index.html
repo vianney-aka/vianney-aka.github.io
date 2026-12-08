@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>document.documentElement.classList.add('js')</script>
 
 <!-- ── SEO Primary ── -->
 <title>Vianney Aka — Développeur Full-Stack · Expert LMS · Abidjan, Côte d'Ivoire</title>
@@ -10,7 +11,7 @@
 <meta name="keywords" content="développeur full-stack Abidjan, expert Moodle LMS, application mobile Côte d'Ivoire, Laravel Django React Native, plateforme e-learning, chef de projet digital, Vianney Aka" />
 <meta name="author" content="Vianney Aka" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-<meta name="theme-color" content="#07090a" />
+<meta name="theme-color" content="#eef0f3" />
 <link rel="canonical" href="https://vianney-aka.github.io/" />
 
 <!-- ── Open Graph ── -->
@@ -46,7 +47,7 @@
       "url": "https://vianney-aka.github.io/",
       "image": {
         "@type": "ImageObject",
-        "url": "https://vianney-aka.github.io/assets/images/logo.png"
+        "url": "https://vianney-aka.github.io/assets/images/vianney.jpg"
       },
       "jobTitle": "Développeur Full-Stack & Expert LMS",
       "description": "Développeur Full-Stack, administrateur LMS (Moodle) et chef de projet digital avec 5+ ans d'expérience. Basé à Abidjan, Côte d'Ivoire.",
@@ -98,278 +99,194 @@
       "name": "Vianney Aka — Développeur Full-Stack · Expert LMS · Abidjan",
       "isPartOf": { "@id": "https://vianney-aka.github.io/#website" },
       "about": { "@id": "https://vianney-aka.github.io/#person" },
-      "dateModified": "2026-06-19"
+      "dateModified": "2026-12-08"
     }
   ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Onest:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="assets/images/vianney.webp" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-<div class="bg-grid"></div>
-<div class="noise"></div>
-<div class="scroll-progress" id="progress"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-<div class="cursor-dot" id="cursorDot"></div>
+<!-- Sélection « Figma » au survol + statut de construction des sections -->
+<div class="you" aria-hidden="true"><span data-fr="Vous" data-en="You">Vous</span></div>
+<div class="status sec-status" aria-live="polite"><i></i><span class="st-text"></span><span class="st-bar"><b></b></span></div>
 
-<!-- ===================== NAV ===================== -->
-<header class="nav" id="nav">
-  <a href="#hero" class="brand" data-magnetic>
-    <img src="assets/images/logo.png" alt="Vianney Aka" />
-    <span>
-      <span class="brand-name">Vianney Aka</span><br />
-      <span class="brand-role" data-fr="Dév. Full-Stack · LMS" data-en="Full-Stack Dev · LMS">Dév. Full-Stack · LMS</span>
-    </span>
-  </a>
-
-  <nav class="nav-links" id="navLinks">
-    <a href="#about"   data-fr="À propos"      data-en="About">À propos</a>
-    <a href="#skills"  data-fr="Compétences"   data-en="Skills">Compétences</a>
-    <a href="#work"    data-fr="Projets"       data-en="Work">Projets</a>
-    <a href="#xp"      data-fr="Parcours"      data-en="Experience">Parcours</a>
-    <a href="#services" data-fr="Services"     data-en="Services">Services</a>
-    <a href="#contact" data-fr="Contact"       data-en="Contact">Contact</a>
-  </nav>
-
-  <div class="nav-tools"><button class="theme-toggle" id="themeToggle" aria-label="Changer de theme"><svg class="ico-moon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg></button>
-    <div class="lang-toggle" id="langToggle">
-      <button data-lang="fr" class="active">FR</button>
-      <button data-lang="en">EN</button>
-    </div>
-    <a href="#contact" class="btn btn-primary btn-sm" data-magnetic data-fr="Discutons" data-en="Let's talk">Discutons</a>
-    <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </div>
-</header>
+<!-- Nav pilule (apparaît au scroll) -->
+<nav class="pill-nav" aria-label="Sections" aria-hidden="true">
+  <a class="brand" href="#hero" tabindex="-1"><img src="assets/images/vianney.webp" alt="" /><span>Vianney Aka</span></a>
+  <span class="menu"><span class="menu-hl" aria-hidden="true"></span>
+    <a href="#work" tabindex="-1" data-fr="Projets" data-en="Work">Projets</a>
+    <a href="#about" tabindex="-1" data-fr="À propos" data-en="About">À propos</a>
+    <a href="#xp" tabindex="-1" data-fr="Parcours" data-en="Journey">Parcours</a>
+    <a href="#contact" tabindex="-1" data-fr="Contact" data-en="Contact">Contact</a>
+  </span>
+  <span class="lang"><button type="button" data-lang="fr" tabindex="-1">FR</button><button type="button" data-lang="en" tabindex="-1">EN</button></span>
+  <a class="pn-talk" href="#contact" tabindex="-1"><span data-fr="Discutons" data-en="Let's talk">Discutons</span> ↗</a>
+</nav>
 
 <main>
 
 <!-- ===================== HERO ===================== -->
-<section class="hero" id="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="wrap">
-    <div class="hero-status stagger" data-d="1">
-      <span class="dot"></span>
-      <span id="heroStatus"></span>
+<section class="hero pre" id="hero" data-scene aria-label="Vianney Aka, développeur full-stack">
+  <p class="bigname" aria-hidden="true"><span data-o="1" data-b="type" data-label="Display" data-t-fr="Vianney" data-t-en="Vianney"></span></p>
+
+  <div class="portrait" data-o="12" data-b="scan" data-label="Image · portrait">
+    <img src="assets/images/vianney.webp" alt="Portrait de Vianney Aka" width="900" height="1350" fetchpriority="high" />
+  </div>
+
+  <span class="note n1" data-o="14" data-b="pop" data-label="Commentaire" style="--c:var(--c2)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 2.5l15 8.2-6.6 1.6-3.1 6.9z"/></svg><b>Koffi</b>Laravel · Django</span>
+  <span class="note n2" data-o="15" data-b="pop" data-label="Commentaire" style="--c:var(--c1)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 2.5l15 8.2-6.6 1.6-3.1 6.9z"/></svg><b>Awa</b>Moodle · LMS</span>
+  <span class="note n3" data-o="16" data-b="pop" data-label="Commentaire" style="--c:var(--c6)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 2.5l15 8.2-6.6 1.6-3.1 6.9z"/></svg><b>Ibrahim</b>React Native</span>
+
+  <header class="nav">
+    <span class="nav-brand" data-o="30" data-b="fade" data-label="Logo"><a class="brand" href="#hero"><img src="assets/images/vianney.webp" alt="" /><span>Vianney Aka</span></a></span>
+    <nav class="links" data-o="31" data-b="fade" data-label="Menu · 4 liens" aria-label="Sections">
+      <span class="menu"><span class="menu-hl" aria-hidden="true"></span>
+        <a href="#work" data-fr="Projets" data-en="Work">Projets</a>
+        <a href="#about" data-fr="À propos" data-en="About">À propos</a>
+        <a href="#xp" data-fr="Parcours" data-en="Journey">Parcours</a>
+        <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+      </span>
+    </nav>
+    <div class="nav-end" data-o="32" data-b="fade" data-label="Boutons">
+      <span class="lang"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></span>
+      <a class="talk" href="#contact"><span data-fr="Discutons" data-en="Let's talk">Discutons</span> <span aria-hidden="true">↗</span></a>
     </div>
+  </header>
 
-    <h1>
-      <span class="line"><span>Vianney</span></span>
-      <span class="line"><span class="accent">Aka</span></span>
-    </h1>
-
-    <p class="hero-sub stagger" data-d="2" id="heroSub"></p>
-
-    <div class="hero-cta stagger" data-d="3">
-      <a href="#work" class="btn btn-primary" data-magnetic data-fr="Voir mes projets" data-en="View my work">Voir mes projets</a>
-      <a href="#contact" class="btn btn-ghost" data-magnetic data-fr="Me contacter" data-en="Get in touch">Me contacter</a>
+  <div class="copy">
+    <p class="hello"><span data-o="2" data-b="type" data-label="Texte" data-t-fr="Salut, moi c'est Vianney" data-t-en="Hi, I'm Vianney"></span><i aria-hidden="true" data-o="11" data-b="pop" data-label="Emoji">👋</i></p>
+    <h1 class="line" data-o="3" data-w-fr="Je crée des|[plateformes]|qui {font grandir.}" data-w-en="I build|[platforms]|that {help you grow.}"></h1>
+    <p class="intro" id="heroSub" data-o="20" data-b="fade" data-label="Paragraphe"></p>
+    <div class="ctas" data-o="21" data-b="fade" data-label="Boutons">
+      <a class="btn" href="#work"><span data-fr="Voir mes projets" data-en="See my work">Voir mes projets</span> <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="#about" data-fr="À propos" data-en="About me">À propos</a>
     </div>
   </div>
 
-  <div class="hero-scroll">
-    <div class="mouse"></div>
-    <span data-fr="Défiler" data-en="Scroll">Défiler</span>
+  <div class="side">
+    <p class="avail" data-o="22" data-b="fade" data-label="Statut"><i></i><span id="heroStatus"></span></p>
+    <ul class="stats" id="heroStats"></ul>
   </div>
 
-  <div class="hero-marquee">
-    <div class="track" id="marquee">
-      <span>Laravel</span><span>Django</span><span>React Native</span><span>Moodle</span><span>Angular</span><span>PHP</span><span>Python</span><span>MySQL</span><span>WordPress</span><span>Linux</span>
-    </div>
+  <div class="agents" aria-hidden="true"></div>
+  <div class="status hero-status" aria-live="polite"><i></i><span class="st-text"></span><span class="st-bar"><b></b></span></div>
+  <button type="button" class="replay"><span aria-hidden="true">↺</span> <span data-fr="Rejouer la construction" data-en="Replay the build">Rejouer la construction</span></button>
+</section>
+
+<!-- ===================== CLIENTS ===================== -->
+<section class="clients" data-scene data-build="Références" data-count="6" aria-label="Références">
+  <p class="label" data-b="type" data-label="Label" data-t-fr="Ils m'ont fait confiance" data-t-en="They trusted me"></p>
+  <div class="marquee" data-b="fade" data-label="Marquee · logos"><div class="mq-track" id="mqTrack"></div></div>
+</section>
+
+<!-- ===================== WORK ===================== -->
+<section class="work" id="work" aria-label="Projets sélectionnés">
+  <div class="sec-head" data-scene data-build="Projets" data-count="8">
+    <p class="label" data-b="type" data-label="Label" data-t-fr="Projets sélectionnés" data-t-en="Selected work"></p>
+    <h2 class="sec-title" data-w-fr="Des projets|dont je suis [fier]." data-w-en="Work I'm|[proud] of."></h2>
+    <div class="filters" id="filters" role="tablist" data-b="fade" data-label="Filtres"></div>
   </div>
+  <div class="wk-grid" id="wkGrid"></div>
 </section>
 
 <!-- ===================== ABOUT ===================== -->
-<section id="about">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker" data-fr="À propos" data-en="About">À propos</span>
-      <span class="section-num">01</span>
-    </div>
-
-    <div class="about-grid">
-      <div class="reveal">
-        <p class="about-lead" id="aboutLead"></p>
-        <div class="about-body" id="aboutBody"></div>
-      </div>
-
-      <aside class="about-side reveal" data-d="1">
-        <div class="about-portrait">
-          <image-slot id="portrait" style="width:100%;height:100%" shape="rect" fit="cover"
-            placeholder="Déposez votre portrait"></image-slot>
-        </div>
-        <div class="stats" id="statsGrid"></div>
-      </aside>
-    </div>
+<section class="about" id="about" data-scene data-build="À propos" data-count="12" aria-label="À propos">
+  <div class="ab-photo" data-b="scan" data-label="Image · à propos">
+    <img src="assets/images/vianney.webp" alt="Vianney Aka" loading="lazy" />
+    <span class="ab-note" data-b="pop" data-label="Commentaire"><b>Aya</b><span data-fr="on l'embauche ? 🙌" data-en="let's hire him 🙌">on l'embauche ? 🙌</span></span>
+  </div>
+  <div class="ab-main">
+    <p class="label" data-b="type" data-label="Label" data-t-fr="À propos" data-t-en="About me"></p>
+    <h2 class="sec-title" data-w-fr="Salut, moi|c'est {Vianney.}" data-w-en="Hello, I'm|{Vianney.}"></h2>
+    <p class="ab-lead" id="aboutLead" data-b="fade" data-label="Paragraphe"></p>
+    <p class="ab-body" id="aboutBody" data-b="fade" data-label="Texte"></p>
+    <dl class="ab-facts" id="abFacts"></dl>
+    <ul class="ab-tools" id="abTools" data-b="fade" data-label="Outils"></ul>
   </div>
 </section>
 
 <!-- ===================== SKILLS ===================== -->
-<section id="skills">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker" data-fr="Compétences & Stack" data-en="Skills & Stack">Compétences & Stack</span>
-      <span class="section-num">02</span>
-    </div>
-
-    <div class="skills-grid" id="skillsGrid"></div>
+<section class="services" id="skills" aria-label="Compétences">
+  <div class="sec-head" data-scene data-build="Compétences" data-count="6">
+    <p class="label" data-b="type" data-label="Label" data-t-fr="Compétences & stack" data-t-en="Skills & stack"></p>
+    <h2 class="sec-title" data-w-fr="Quatre domaines|que je {maîtrise.}" data-w-en="Four things|I {do best.}"></h2>
   </div>
+  <div class="sv-grid" id="svGrid"></div>
 </section>
 
-<!-- ===================== PROJECTS ===================== -->
-<section id="work">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker" data-fr="Projets sélectionnés" data-en="Selected work">Projets sélectionnés</span>
-      <span class="section-num">03</span>
-    </div>
-
-    <div class="projects" id="projectsList"></div>
+<!-- ===================== PARCOURS (horizontal) ===================== -->
+<section class="process" id="xp" aria-label="Parcours">
+  <div class="sec-head" data-scene data-build="Parcours" data-count="6">
+    <p class="label" data-b="type" data-label="Label" data-t-fr="Parcours" data-t-en="Journey"></p>
+    <h2 class="sec-title" data-w-fr="De stagiaire|à [CTO]." data-w-en="From intern|to [CTO]."></h2>
+    <span class="pr-bar" data-b="line" data-label="Progression" aria-hidden="true"><b></b></span>
   </div>
+  <div class="pr-track" id="prTrack"></div>
 </section>
 
-<!-- ===================== EXPERIENCE ===================== -->
-<section id="xp">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker" data-fr="Parcours" data-en="Experience">Parcours</span>
-      <span class="section-num">04</span>
+<!-- ===================== SERVICES (rotator) ===================== -->
+<section class="quotes" id="services" aria-label="Services">
+  <div class="q-tile" id="qTile" data-scene data-build="Services" data-count="6">
+    <p class="label" data-b="type" data-label="Label" data-t-fr="Ce que je propose" data-t-en="What I offer"></p>
+    <p class="q-text" id="qText" data-b="fade" data-label="Texte"></p>
+    <div class="q-foot">
+      <p class="q-who" data-b="fade" data-label="Service"><b id="qWho"></b><span id="qRole"></span></p>
+      <div class="q-nav" data-b="fade" data-label="Contrôles">
+        <span class="q-count" id="qCount"></span>
+        <button type="button" id="qPrev" aria-label="Service précédent"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" id="qNext" aria-label="Service suivant"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
-
-    <div class="timeline" id="timeline"></div>
-  </div>
-</section>
-
-<!-- ===================== CERTIFICATIONS & FORMATION ===================== -->
-<section id="certs">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker" data-fr="Formation & Certifications" data-en="Education & Certifications">Formation & Certifications</span>
-      <span class="section-num">05</span>
-    </div>
-    <div class="certs-grid" id="certsGrid"></div>
-  </div>
-</section>
-
-<!-- ===================== SERVICES ===================== -->
-<section id="services">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker" data-fr="Ce que je fais" data-en="What I do">Ce que je fais</span>
-      <span class="section-num">06</span>
-    </div>
-    <div class="services-grid" id="servicesGrid"></div>
   </div>
 </section>
 
 <!-- ===================== CONTACT ===================== -->
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div class="contact-grid">
-      <div class="contact-lead reveal">
-        <span class="kicker" data-fr="Contact" data-en="Contact">Contact</span>
-        <h2 data-fr-html="Créons<br />quelque chose<br /><span class='accent'>ensemble.</span>"
-            data-en-html="Let's build<br />something<br /><span class='accent'>together.</span>">
-            Créons<br />quelque chose<br /><span class="accent">ensemble.</span>
-        </h2>
-        <p data-fr="Un projet en tête, une plateforme à construire ou une équipe à former ? Ma boîte de réception est ouverte."
-           data-en="A project in mind, a platform to build or a team to train? My inbox is open.">
-        </p>
-        <div class="contact-list" id="contactList"></div>
-      </div>
-
-      <form class="contact-form reveal" data-d="1" id="contactForm">
-        <div class="field">
-          <label data-fr="Nom" data-en="Name">Nom</label>
-          <input type="text" name="name" required />
-        </div>
-        <div class="field">
-          <label data-fr="Email" data-en="Email">Email</label>
-          <input type="email" name="email" required />
-        </div>
-        <div class="field">
-          <label data-fr="Message" data-en="Message">Message</label>
-          <textarea name="message" rows="5" required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary" data-magnetic data-fr="Envoyer le message" data-en="Send message">Envoyer le message</button>
-      </form>
+<section class="contact" id="contact" data-scene data-build="Contact" data-count="10" aria-label="Contact">
+  <div class="ct-tile" data-b="fade" data-label="Cadre · Contact">
+    <p class="label" data-b="type" data-label="Label" data-t-fr="Dites bonjour" data-t-en="Say hello"></p>
+    <h2 class="ct-big" data-w-fr="Créons quelque|chose de [génial]." data-w-en="Let's build|something [great]."></h2>
+    <p class="ct-line" data-b="fade" data-label="Texte" data-fr="Un projet en tête, une plateforme à construire ou une équipe à former ? Je réponds sous 24 h, souvent avec trop d'idées." data-en="A project in mind, a platform to build or a team to train? I reply within a day, usually with too many ideas.">Un projet en tête, une plateforme à construire ou une équipe à former ? Je réponds sous 24 h, souvent avec trop d'idées.</p>
+    <div class="ct-row">
+      <a class="ct-mail" id="ctMail" href="mailto:aka.vianney@ik.me" data-b="type" data-label="E-mail" data-t-fr="aka.vianney@ik.me" data-t-en="aka.vianney@ik.me"></a>
+      <button type="button" class="btn" id="copyMail" data-b="fade" data-label="Bouton" data-fr="Copier l'e-mail" data-en="Copy email">Copier l'e-mail</button>
+      <a class="btn ghost-line" href="brief/" data-b="fade" data-label="Bouton"><span data-fr="Décrire mon projet" data-en="Describe my project">Décrire mon projet</span> <span aria-hidden="true">→</span></a>
+      <p class="ct-time" data-b="fade" data-label="Horloge"><i></i><span data-fr="Abidjan" data-en="Abidjan">Abidjan</span> · <span id="ctClock">--:--</span></p>
     </div>
+    <form class="ct-form" id="contactForm" data-b="fade" data-label="Formulaire">
+      <label><span data-fr="Nom" data-en="Name">Nom</span><input type="text" name="name" autocomplete="name" required /></label>
+      <label><span data-fr="E-mail" data-en="Email">E-mail</span><input type="email" name="email" autocomplete="email" required /></label>
+      <label class="full"><span data-fr="Message" data-en="Message">Message</span><textarea name="message" rows="3" required></textarea></label>
+      <button type="submit" class="btn" data-fr="Envoyer le message" data-en="Send message">Envoyer le message</button>
+    </form>
   </div>
+  <footer class="ct-foot">
+    <span class="ct-name" data-b="type" data-label="Nom" data-t-fr="Vianney Aka" data-t-en="Vianney Aka"></span>
+    <nav id="socials" data-b="fade" data-label="Réseaux" aria-label="Réseaux"></nav>
+    <span class="ct-meta" data-b="fade" data-label="Meta">© <span id="year">2026</span> Aka Kouadio Bonnaventure Vianney · <a href="admin/" data-fr="Admin" data-en="Admin">Admin</a></span>
+  </footer>
 </section>
 
 </main>
 
-<!-- ===================== FOOTER ===================== -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-bigname">VIANNEY<br />AKA</div>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/akavianney/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zM8.34 18.34V10.5H5.67v7.84h2.67zM7 9.32a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1zm11.34 9.02v-4.3c0-2.3-1.23-3.37-2.87-3.37-1.32 0-1.91.73-2.24 1.24v-1.06h-2.67v7.84h2.67v-4.38c0-.23.02-.46.09-.62.18-.46.6-.94 1.3-.94.92 0 1.29.7 1.29 1.73v4.21h2.67z"/></svg></a>
-        <a href="https://github.com/vianney-aka" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.86.09-.66.35-1.12.63-1.37-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg></a>
-        <a href="mailto:aka.vianney@ik.me" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4l8-5.2V6l-8 5.2L4 6v1.2l8 5.2z"/></svg></a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Aka Kouadio Bonnaventure Vianney — <span data-fr="Tous droits réservés" data-en="All rights reserved">Tous droits réservés</span></span>
-      <span class="made"><span data-fr="Conçu & développé avec" data-en="Designed & built with">Conçu & développé avec</span> <b>♦</b> <span data-fr="à Abidjan" data-en="in Abidjan">à Abidjan</span></span>
-      <a href="admin.html" class="admin-link" data-fr="Espace admin →" data-en="Admin →">Espace admin →</a>
-    </div>
-  </div>
-</footer>
+<!-- ── Popup Brief Projet ── -->
+<aside class="brief-pop" id="briefPopup" aria-label="Brief projet">
+  <button type="button" class="bp-close" id="briefClose" aria-label="Fermer">✕</button>
+  <strong data-fr="Vous avez un projet ?" data-en="Got a project?">Vous avez un projet ?</strong>
+  <p data-fr-html="Décrivez-le en <b>2 minutes</b> grâce à mon formulaire guidé — je vous réponds sous 24 h avec une proposition." data-en-html="Describe it in <b>2 minutes</b> with my guided form — I reply within 24 hours with a proposal.">Décrivez-le en <b>2 minutes</b> grâce à mon formulaire guidé — je vous réponds sous 24 h avec une proposition.</p>
+  <a class="btn" href="brief/"><span data-fr="Démarrer mon projet" data-en="Start my project">Démarrer mon projet</span> <span aria-hidden="true">→</span></a>
+</aside>
 
-<script src="image-slot.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
 <script src="content-data.js"></script>
 <script src="portfolio.js"></script>
-
-<!-- Tweaks panel (React) -->
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script type="text/babel" src="tweaks-panel.jsx"></script>
-<script type="text/babel" src="tweaks-app.jsx"></script>
-
-<!-- ── Popup Brief Projet ───────────────────────────────────── -->
-<div id="briefPopup" style="
-  position:fixed; bottom:24px; right:24px; z-index:9999;
-  width:min(340px,calc(100vw - 32px));
-  background:var(--surface); border:1px solid var(--accent);
-  border-radius:18px; padding:22px 24px; box-shadow:0 20px 60px -15px rgba(0,0,0,.6);
-  transform:translateY(120%); opacity:0;
-  transition:transform .5s cubic-bezier(.22,.61,.36,1), opacity .4s ease;
-  font-family:'Manrope',system-ui,sans-serif;">
-  <button onclick="closeBriefPopup()" style="
-    position:absolute; top:12px; right:14px; background:transparent; border:0;
-    color:var(--text-3); font-size:18px; cursor:pointer; line-height:1; padding:4px 6px;">✕</button>
-  <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-    <span style="font-size:26px;">💡</span>
-    <strong style="font-family:'Syne',system-ui,sans-serif; font-size:16px; color:var(--text);">Vous avez un projet ?</strong>
-  </div>
-  <p style="font-size:13.5px; color:var(--text-2); line-height:1.55; margin-bottom:16px;">
-    Décrivez-le en <strong style="color:var(--text);">2 minutes</strong> grâce à mon formulaire guidé — je vous réponds sous 24h avec une proposition.
-  </p>
-  <a href="brief/" style="
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    background:var(--accent); color:#04140c; font-weight:700; font-size:14px;
-    border-radius:10px; padding:11px 18px; text-decoration:none;
-    transition:background .2s;" onmouseover="this.style.background='#4ff0a0'" onmouseout="this.style.background='#13c06b'">
-    Démarrer mon projet →
-  </a>
-</div>
-<script>
-(function(){
-  if (sessionStorage.getItem('brief_popup_closed')) return;
-  setTimeout(function(){
-    var p = document.getElementById('briefPopup');
-    if (p) { p.style.transform = 'translateY(0)'; p.style.opacity = '1'; }
-  }, 4000);
-})();
-function closeBriefPopup(){
-  var p = document.getElementById('briefPopup');
-  if (p) { p.style.transform = 'translateY(140%)'; p.style.opacity = '0'; }
-  sessionStorage.setItem('brief_popup_closed','1');
-}
-</script></body>
+</body>
 </html>
