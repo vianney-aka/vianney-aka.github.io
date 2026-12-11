@@ -22,12 +22,12 @@
     about: {
       leadFr: "Je conçois des <em>plateformes e-learning</em> et des applications qui forment, connectent et <em>créent de l'impact</em>.",
       leadEn: "I build <em>e-learning platforms</em> and applications that train, connect and <em>create impact</em>.",
-      p1Fr: "Développeur Full-Stack et Responsable IT & Digitalisation, avec plus de 5 ans d'expérience dans la conception de plateformes e-learning (Moodle/LMS), la gestion de projets numériques et le développement d'applications web et mobiles (Next.js, Django/DRF, Laravel, React Native, TypeScript).",
-      p1En: "Full-Stack developer and IT & Digitalisation lead, with over 5 years of experience designing e-learning platforms (Moodle/LMS), managing digital projects and building web and mobile applications (Next.js, Django/DRF, Laravel, React Native, TypeScript).",
+      p1Fr: "Développeur Full-Stack et Responsable IT & Digitalisation, avec plus de 6 ans d'expérience dans la conception de plateformes e-learning (Moodle/LMS), la gestion de projets numériques et le développement d'applications web et mobiles (Next.js, Django/DRF, Laravel, React Native, TypeScript).",
+      p1En: "Full-Stack developer and IT & Digitalisation lead, with over 6 years of experience designing e-learning platforms (Moodle/LMS), managing digital projects and building web and mobile applications (Next.js, Django/DRF, Laravel, React Native, TypeScript).",
       p2Fr: "Reconnu pour la structuration de systèmes robustes, l'administration de serveurs Linux et l'automatisation des processus, j'ai piloté des projets à fort impact social (GGGI/KOICA, TechnoServe, TotalEnergies Fondation) et formé plus de 300 jeunes aux métiers du numérique. Basé à Abidjan, Côte d'Ivoire.",
       p2En: "Recognised for building robust systems, administering Linux servers and automating processes, I have led high-impact social projects (GGGI/KOICA, TechnoServe, TotalEnergies Foundation) and trained over 300 young people in digital skills. Based in Abidjan, Côte d'Ivoire.",
       stats: [
-        { num: 5,   suf: "+", lblFr: "Années d'expérience",        lblEn: "Years of experience" },
+        { num: 6,   suf: "+", lblFr: "Années d'expérience",        lblEn: "Years of experience" },
         { num: 300, suf: "+", lblFr: "Jeunes formés au numérique", lblEn: "Youth trained in digital" },
         { num: 200, suf: "+", lblFr: "Apprenants actifs (LMS)",    lblEn: "Active LMS learners" },
         { num: 95,  suf: "%", lblFr: "Taux de satisfaction",       lblEn: "Satisfaction rate" }
