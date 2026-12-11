@@ -114,9 +114,8 @@
 </head>
 <body>
 
-<!-- Sélection « Figma » au survol + statut de construction des sections -->
+<!-- Sélection « Figma » au survol -->
 <div class="you" aria-hidden="true"><span data-fr="Vous" data-en="You">Vous</span></div>
-<div class="status sec-status" aria-live="polite"><i></i><span class="st-text"></span><span class="st-bar"><b></b></span></div>
 
 <!-- Nav pilule (apparaît au scroll) -->
 <nav class="pill-nav" aria-label="Sections" aria-hidden="true">
@@ -129,7 +128,19 @@
   </span>
   <span class="lang"><button type="button" data-lang="fr" tabindex="-1">FR</button><button type="button" data-lang="en" tabindex="-1">EN</button></span>
   <a class="pn-talk" href="#contact" tabindex="-1"><span data-fr="Discutons" data-en="Let's talk">Discutons</span> ↗</a>
+  <button type="button" class="mm-btn" aria-controls="mMenu" aria-expanded="false" aria-label="Ouvrir le menu" tabindex="-1"><span aria-hidden="true"></span></button>
 </nav>
+
+<!-- Menu plein écran (tablette et mobile) -->
+<div class="m-menu" id="mMenu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <button type="button" class="mm-close" aria-label="Fermer le menu" tabindex="-1">✕</button>
+  <nav aria-label="Sections">
+    <a href="#work" tabindex="-1" data-fr="Projets" data-en="Work">Projets</a>
+    <a href="#about" tabindex="-1" data-fr="À propos" data-en="About">À propos</a>
+    <a href="#xp" tabindex="-1" data-fr="Parcours" data-en="Journey">Parcours</a>
+    <a href="#contact" tabindex="-1" data-fr="Contact" data-en="Contact">Contact</a>
+  </nav>
+</div>
 
 <main>
 
@@ -158,6 +169,7 @@
     <div class="nav-end" data-o="32" data-b="fade" data-label="Boutons">
       <span class="lang"><button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button></span>
       <a class="talk" href="#contact"><span data-fr="Discutons" data-en="Let's talk">Discutons</span> <span aria-hidden="true">↗</span></a>
+      <button type="button" class="mm-btn" aria-controls="mMenu" aria-expanded="false" aria-label="Ouvrir le menu"><span aria-hidden="true"></span></button>
     </div>
   </header>
 
@@ -183,7 +195,7 @@
 
 <!-- ===================== CLIENTS ===================== -->
 <section class="clients" data-scene data-build="Références" data-count="6" aria-label="Références">
-  <p class="label" data-b="type" data-label="Label" data-t-fr="Ils m'ont fait confiance" data-t-en="They trusted me"></p>
+  <p class="label" data-b="type" data-label="Label" data-t-fr="Organisations et programmes avec qui j'ai travaillé" data-t-en="Organizations and programs I've worked with"></p>
   <div class="marquee" data-b="fade" data-label="Marquee · logos"><div class="mq-track" id="mqTrack"></div></div>
 </section>
 
@@ -201,7 +213,7 @@
 <section class="about" id="about" data-scene data-build="À propos" data-count="12" aria-label="À propos">
   <div class="ab-photo" data-b="scan" data-label="Image · à propos">
     <img src="assets/images/vianney.webp" alt="Vianney Aka" loading="lazy" />
-    <span class="ab-note" data-b="pop" data-label="Commentaire"><b>Aya</b><span data-fr="on l'embauche ? 🙌" data-en="let's hire him 🙌">on l'embauche ? 🙌</span></span>
+    <span class="ab-note" data-b="pop" data-label="Commentaire"><b>Aya,</b><span data-fr="on l'embauche ? 🙌" data-en="let's hire him 🙌">on l'embauche ? 🙌</span></span>
   </div>
   <div class="ab-main">
     <p class="label" data-b="type" data-label="Label" data-t-fr="À propos" data-t-en="About me"></p>
@@ -253,7 +265,7 @@
   <div class="ct-tile" data-b="fade" data-label="Cadre · Contact">
     <p class="label" data-b="type" data-label="Label" data-t-fr="Dites bonjour" data-t-en="Say hello"></p>
     <h2 class="ct-big" data-w-fr="Créons quelque|chose de [génial]." data-w-en="Let's build|something [great]."></h2>
-    <p class="ct-line" data-b="fade" data-label="Texte" data-fr="Un projet en tête, une plateforme à construire ou une équipe à former ? Je réponds sous 24 h, souvent avec trop d'idées." data-en="A project in mind, a platform to build or a team to train? I reply within a day, usually with too many ideas.">Un projet en tête, une plateforme à construire ou une équipe à former ? Je réponds sous 24 h, souvent avec trop d'idées.</p>
+    <p class="ct-line" data-b="fade" data-label="Texte" data-fr="Un projet en tête, une plateforme à construire ou une équipe à former ? Je réponds sous 24&nbsp;h, souvent avec trop d'idées." data-en="A project in mind, a platform to build or a team to train? I reply within a day, usually with too many ideas.">Un projet en tête, une plateforme à construire ou une équipe à former ? Je réponds sous 24&nbsp;h, souvent avec trop d'idées.</p>
     <div class="ct-row">
       <a class="ct-mail" id="ctMail" href="mailto:aka.vianney@ik.me" data-b="type" data-label="E-mail" data-t-fr="aka.vianney@ik.me" data-t-en="aka.vianney@ik.me"></a>
       <button type="button" class="btn" id="copyMail" data-b="fade" data-label="Bouton" data-fr="Copier l'e-mail" data-en="Copy email">Copier l'e-mail</button>
@@ -270,7 +282,7 @@
   <footer class="ct-foot">
     <span class="ct-name" data-b="type" data-label="Nom" data-t-fr="Vianney Aka" data-t-en="Vianney Aka"></span>
     <nav id="socials" data-b="fade" data-label="Réseaux" aria-label="Réseaux"></nav>
-    <span class="ct-meta" data-b="fade" data-label="Meta">© <span id="year">2026</span> Aka Kouadio Bonnaventure Vianney · <a href="admin/" data-fr="Admin" data-en="Admin">Admin</a></span>
+    <span class="ct-meta" data-b="fade" data-label="Meta">© <span id="year">2026</span> Aka Kouadio Bonnaventure Vianney</span>
   </footer>
 </section>
 
@@ -280,7 +292,7 @@
 <aside class="brief-pop" id="briefPopup" aria-label="Brief projet">
   <button type="button" class="bp-close" id="briefClose" aria-label="Fermer">✕</button>
   <strong data-fr="Vous avez un projet ?" data-en="Got a project?">Vous avez un projet ?</strong>
-  <p data-fr-html="Décrivez-le en <b>2 minutes</b> grâce à mon formulaire guidé — je vous réponds sous 24 h avec une proposition." data-en-html="Describe it in <b>2 minutes</b> with my guided form — I reply within 24 hours with a proposal.">Décrivez-le en <b>2 minutes</b> grâce à mon formulaire guidé — je vous réponds sous 24 h avec une proposition.</p>
+  <p data-fr-html="Décrivez-le en <b>2 minutes</b> grâce à mon formulaire guidé — je vous réponds sous 24&nbsp;h avec une proposition." data-en-html="Describe it in <b>2 minutes</b> with my guided form — I reply within 24 hours with a proposal.">Décrivez-le en <b>2 minutes</b> grâce à mon formulaire guidé — je vous réponds sous 24&nbsp;h avec une proposition.</p>
   <a class="btn" href="brief/"><span data-fr="Démarrer mon projet" data-en="Start my project">Démarrer mon projet</span> <span aria-hidden="true">→</span></a>
 </aside>
 

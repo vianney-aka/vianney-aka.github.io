@@ -19,10 +19,10 @@
   const T = {
     fr: { joining: 'Tout le monde arrive…', people: 'personnes', layers: 'calques', building: 'Construction', built: 'Construit',
           together: 'Construit ensemble en', all: 'Tous', view: 'Voir le projet ↗', of: 'sur', copied: 'Copié ✓', copy: "Copier l'e-mail",
-          sent: 'Message envoyé ✓', sending: 'Envoi…', failed: 'Échec, réessayez', send: 'Envoyer le message', service: 'Service', visits: 'visites du site' },
+          sent: 'Message envoyé ✓', sending: 'Envoi…', failed: 'Échec, réessayez', send: 'Envoyer le message', service: 'Service', projects: 'Projets présentés' },
     en: { joining: "Everyone's joining…", people: 'people', layers: 'layers', building: 'Building', built: 'Built',
           together: 'Built together in', all: 'All', view: 'View project ↗', of: 'of', copied: 'Copied ✓', copy: 'Copy email',
-          sent: 'Message sent ✓', sending: 'Sending…', failed: 'Failed, try again', send: 'Send message', service: 'Service', visits: 'site visits' }
+          sent: 'Message sent ✓', sending: 'Sending…', failed: 'Failed, try again', send: 'Send message', service: 'Service', projects: 'Projects showcased' }
   };
   const lang = () => (document.documentElement.lang === 'en' ? 'en' : 'fr');
   const t = (k) => T[lang()][k];
@@ -105,8 +105,8 @@
     $('#heroStats').replaceChildren(...C.about.stats.slice(0, 3).map((s, i) => el('li', { 'data-o': 23 + i, 'data-b': 'count', 'data-label': 'Nombre' }, [
       el('b', { 'data-n': s.num, 'data-suffix': s.suf || '', text: s.num + (s.suf || '') }),
       bi('span', null, s.lblFr, s.lblEn)
-    ])).concat(el('li', { id: 'statVisits', 'data-o': 26, 'data-b': 'count', 'data-label': 'Visites' }, [
-      el('b', { 'data-n': 0, text: '0' }), bi('span', null, T.fr.visits, T.en.visits)
+    ])).concat(el('li', { 'data-o': 26, 'data-b': 'count', 'data-label': 'Projets' }, [
+      el('b', { 'data-n': C.projects.length, text: String(C.projects.length) }), bi('span', null, T.fr.projects, T.en.projects)
     ])));
 
     // clients (marquee) — organisations du parcours et des projets
@@ -225,8 +225,6 @@
     try { localStorage.setItem('va_lang', l); } catch (e) {}
     if (!initial) {
       if (C) showService(false);
-      // les sections pas encore construites doivent rester cachées après le re-rendu du texte
-      if (motion) $$('[data-scene]:not(.built)').forEach((s) => { if (s !== hero) prepare(s); });
     }
   }
 
@@ -291,6 +289,7 @@
     ag.forEach((a, k) => gsap.set(a, Object.assign(away(k), { opacity: 1 })));
 
     const tl = gsap.timeline({ onComplete: () => { layer.remove(); o.onDone && o.onDone(); } });
+    const speed = o.speed || 1; tl.timeScale(speed);
     const go = (k, pt, at, d = 0.55, ease = 'power3.inOut') => { tl.to(ag[k], { x: pt.x, duration: d, ease: 'power2.inOut' }, at); tl.to(ag[k], { y: pt.y, duration: d, ease }, at); };
     const ripple = (k, at) => { const r = $('.ripple', ag[k]); if (r) tl.fromTo(r, { scale: 0.2, opacity: 0.8 }, { scale: 1, opacity: 0, duration: 0.5, ease: 'power2.out' }, at); };
     const st = o.status, stText = st && $('.st-text', st), stBar = st && $('.st-bar b', st), total = o.layers || 7 * list.length;
@@ -366,7 +365,7 @@
     tl.to(ag, { opacity: 0, duration: 0.3 }, F + 0.65);
     if (st) {
       tl.call(() => {
-        say(o.cluster ? t('together') + ' ' + (F + 0.3).toFixed(1) + 's · ' + total + ' ' + t('layers') : t('built') + ' ' + (o.label || '') + ' · ' + total + ' ' + t('layers'));
+        say(o.cluster ? t('together') + ' ' + ((F + 0.3) / speed).toFixed(1) + 's · ' + total + ' ' + t('layers') : t('built') + ' ' + (o.label || '') + ' · ' + total + ' ' + t('layers'));
         if (stBar) stBar.style.transform = 'scaleX(1)';
         st.classList.add('ok');
       }, null, F + 0.15);
@@ -402,8 +401,11 @@
       if (heroBuild) { heroBuild.tl.kill(); heroBuild.layer.remove(); }
       hero.classList.remove('is-done'); replay.classList.remove('on');
       prepare(hero); hero.classList.remove('pre');
-      heroBuild = buildScene(hero, { agents: $$('.agent', hero), cluster: true, status: $('.hero-status'), layers: 186, every: 0.05, fillEvery: 0.13, onDone: done });
+      heroBuild = buildScene(hero, { agents: $$('.agent', hero), cluster: true, status: $('.hero-status'), layers: 186, every: 0.05, fillEvery: 0.13, speed: 2, onDone: done }); // ~3 s au lieu de ~6 s
     };
+    // le visiteur qui fait défiler, touche l'écran ou appuie sur une touche n'attend pas la fin : on termine la construction
+    const skipHero = () => { if (heroBuild && heroBuild.tl.isActive()) heroBuild.tl.progress(1); };
+    ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, skipHero, { passive: true }));
     document.fonts.ready.then(runHero);
     replay.addEventListener('click', runHero);
 
@@ -416,15 +418,7 @@
         .to($('.pr-bar b', sec), { scaleX: 1, ease: 'none' }, 0);
     });
 
-    /* ---- Sections : construites à l'entrée dans l'écran ---- */
-    const secStatus = $('.sec-status');
-    $$('[data-scene]').filter((s) => s !== hero).forEach((sc) => {
-      prepare(sc);
-      ScrollTrigger.create({
-        trigger: sc, start: sc.dataset.start || 'top 72%', once: true,
-        onEnter: () => { sc.classList.add('built'); buildScene(sc, { label: sc.dataset.build, count: +sc.dataset.count || 10, status: secStatus }); }
-      });
-    });
+    /* ---- Sections : contenu affiché tout de suite (la construction animée reste sur l'accueil) ---- */
 
     /* ---- Défilement fluide (Lenis) ---- */
     if (window.Lenis) {
@@ -532,32 +526,35 @@
     setTimeout(() => { if (ok) form.reset(); btn.textContent = t('send'); btn.classList.remove('ok'); }, 2600);
   });
 
-  /* ---------- Compteur de visites (abacus) : +1 par session, seulement sur le site en ligne ---------- */
-  (async () => {
-    const sv = $('#statVisits'); if (!sv) return;
-    let mode = 'get';
-    try { if (location.hostname === 'vianney-aka.github.io' && !sessionStorage.getItem('va_visit')) { mode = 'hit'; sessionStorage.setItem('va_visit', '1'); } } catch (err) {}
-    try {
-      const r = await fetch('https://abacus.jasoncameron.dev/' + mode + '/vianney-aka-github-io/visits');
-      const n = r.ok ? (await r.json()).value : 0;
-      if (!n) throw 0;
-      const b = $('b', sv); b.dataset.n = n;
-      if ($('#hero').classList.contains('is-done') || getComputedStyle(sv).visibility === 'visible') b.textContent = n;
-    } catch (err) { sv.remove(); }
-  })();
-
   /* ---------- Popup brief projet ---------- */
-  const pop = $('#briefPopup');
-  let popClosed = false;
+  // n'apparaît qu'après la section Projets (pour ne pas cacher les cartes), et s'efface près du contact,
+  // qui propose déjà « Décrire mon projet »
+  const pop = $('#briefPopup'), work = $('#work'), contact = $('#contact');
+  let popClosed = false, popReady = false;
   try { popClosed = !!sessionStorage.getItem('brief_popup_closed'); } catch (e) {}
-  // n'apparaît qu'une fois le héros dépassé, pour ne pas masquer ses boutons
-  if (!popClosed) addEventListener('scroll', function once() {
-    if (scrollY < innerHeight) return;
-    removeEventListener('scroll', once);
-    setTimeout(() => pop.classList.add('on'), 1200);
-  }, { passive: true });
+  const popCheck = () => {
+    if (popClosed) return;
+    if (!popReady && work.getBoundingClientRect().bottom < innerHeight * 0.3) { popReady = true; setTimeout(popCheck, 1500); return; }
+    if (!popReady) return;
+    pop.classList.toggle('on', contact.getBoundingClientRect().top > innerHeight * 0.85);
+  };
+  addEventListener('scroll', popCheck, { passive: true });
   $('#briefClose').addEventListener('click', () => {
-    pop.classList.remove('on');
+    popClosed = true; pop.classList.remove('on');
     try { sessionStorage.setItem('brief_popup_closed', '1'); } catch (e) {}
   });
+
+  /* ---------- Menu mobile ---------- */
+  const mm = $('#mMenu'), mmBtns = $$('.mm-btn');
+  let opener = null;
+  const setMenu = (open) => {
+    mm.classList.toggle('on', open); mm.setAttribute('aria-hidden', String(!open));
+    $$('a, button', mm).forEach((x) => { x.tabIndex = open ? 0 : -1; });
+    mmBtns.forEach((b) => b.setAttribute('aria-expanded', String(open)));
+    if (open) $('a', mm).focus(); else if (opener) opener.focus({ preventScroll: true });
+  };
+  mmBtns.forEach((b) => b.addEventListener('click', () => { opener = b; setMenu(!mm.classList.contains('on')); }));
+  $$('a', mm).forEach((a) => a.addEventListener('click', () => { opener = null; setMenu(false); }));
+  $('.mm-close', mm).addEventListener('click', () => setMenu(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && mm.classList.contains('on')) setMenu(false); });
 })();
